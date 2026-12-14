@@ -4,9 +4,9 @@ import AcademicBackground from "./AcademicBackground";
 
 export default function Resume() {
   return (
-    <section className="resume-section">
+    <section className="resume-section"  id="resume">
       <div className="container">
-        <p className="section-label">MY BACKGROUND</p>
+      
         <h2 className="resume-title">Resume</h2>
 
         <div className="resume-grid">

@@ -3,43 +3,53 @@ import Skills from "./Skills";
 
 export default function Hero() {
   return (
-    <section className="hero-section">
+    <section className="hero-section" id="about">
       <div className="container">
         <div className="hero-content">
           {/* Bloc photo */}
           <div className="photo-block">
             <div className="photo-wrapper">
               <img
-                src="/photo-profile.png"
-                alt="Maryam Bouchami – WordPress & React Developer"
+                src="/photo-profile.webp"
+                alt="Maryam Bouchami, web specialist and AI visual creator"
                 className="profile-photo"
               />
             </div>
           </div>
 
           <div className="bio-text">
-            <p className="section-label">ABOUT ME</p>
-            <h2 className="hero-title">
-              Developer by craft,
-              <br />
-              psychology enthusiast by passion.
-            </h2>
+            <h1 className="hero-title">
+              Websites and AI visuals, designed around how people think.
+            </h1>
 
             <div className="bio-paragraphs">
               <p>
-                Hi! I'm Maryam, a WordPress Developer with a strong foundation
-                in React JS, based in Tunis. I design and build high-performance
-                web solutions with a sharp focus on user experience and clean
-                code.
+                Hi, I'm Maryam, a web and digital content specialist based in
+                Tunis. For over five years I've built and maintained WordPress
+                sites with Elementor, with SEO and loading speed in mind. Today
+                I also create AI-assisted visuals with Midjourney and Google
+                Gemini for marketing and web projects.
               </p>
 
               <p>
-                Psychology is my second specialty and my true passion — holding
-                a Bachelor's degree in Psychology, I use this background to
-                deeply understand how people think, interact, and feel in
-                digital spaces. This insight helps me create more intuitive,
-                empathetic, and human-centered interfaces.
+                I hold a Bachelor's degree in Psychology, and it shapes how I
+                work: I think about what people notice first, how they read a
+                page, and what puts them at ease. I keep my front-end skills
+                sharp with React, and you'll find those projects below.
               </p>
+            </div>
+
+            <div className="hero-actions">
+              <a href="#visuals" className="btn btn-primary">
+                See my AI visuals
+              </a>
+              <a
+                href="/CV_Maryam_Bouchami.pdf"
+                className="btn btn-outline"
+                download
+              >
+                Download my CV (French)
+              </a>
             </div>
 
             <Skills />

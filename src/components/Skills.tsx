@@ -1,31 +1,48 @@
 // src/components/Skills.tsx
-const technicalSkills = [
+const webSkills = [
   "WordPress",
-  "React.js",
+  "Elementor",
+  "SEO",
   "HTML5",
   "CSS3",
   "JavaScript",
+  "React.js",
   "Bootstrap",
-  "UX Design",
-  "Web Quality",
+  "Git",
 ];
 
-const otherSkills = ["Psychology", "Arabic", "French", "English"];
+const visualSkills = ["Midjourney", "Google Gemini", "Photoshop", "Canva"];
+
+const otherSkills = [
+  "Psychology",
+  "Arabic",
+  "French",
+  "English",
+  "Swedish (learning)",
+];
 
 export default function Skills() {
   return (
     <div className="skills-wrapper">
       <div className="skills-row">
-        {technicalSkills.map((skill, index) => (
-          <span key={index} className="skill-tag teal-tag">
+        {webSkills.map((skill) => (
+          <span key={skill} className="skill-tag teal-tag">
             {skill}
           </span>
         ))}
       </div>
 
       <div className="skills-row">
-        {otherSkills.map((skill, index) => (
-          <span key={index} className="skill-tag orange-tag">
+        {visualSkills.map((skill) => (
+          <span key={skill} className="skill-tag violet-tag">
+            {skill}
+          </span>
+        ))}
+      </div>
+
+      <div className="skills-row">
+        {otherSkills.map((skill) => (
+          <span key={skill} className="skill-tag orange-tag">
             {skill}
           </span>
         ))}

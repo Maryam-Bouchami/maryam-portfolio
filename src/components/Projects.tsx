@@ -37,10 +37,13 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section className="projects-section">
+    <section className="projects-section"   id="projects">
       <div className="container">
-        <p className="section-label">PORTFOLIO</p>
-        <h2 className="projects-title">Selected Projects</h2>
+        <h2 className="projects-title">React projects</h2>
+<p className="projects-intro">
+  Small apps I built to practise React and TypeScript, all live on
+  Vercel.
+</p>
 
         <div className="projects-grid">
           {projects.map((project, index) => (
