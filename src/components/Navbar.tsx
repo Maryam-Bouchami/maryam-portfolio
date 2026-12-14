@@ -25,6 +25,13 @@ export default function Navbar() {
             About me
           </a>
           <a
+  href="#visuals"
+  className="nav-link"
+  onClick={() => setIsOpen(false)}
+>
+  AI Visuals
+</a>
+          <a
             href="#projects"
             className="nav-link"
             onClick={() => setIsOpen(false)}

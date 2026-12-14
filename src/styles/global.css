@@ -211,10 +211,11 @@ a {
 }
 
 .hero-title {
-  font-size: 2.5rem;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   margin-bottom: 2rem;
+  text-wrap: balance;
 }
 
 .bio-paragraphs p {
@@ -241,9 +242,6 @@ a {
     text-align: left;
   }
 
-  .hero-title {
-    font-size: 4rem;
-  }
 }
 
 .photo-block {
@@ -337,6 +335,379 @@ a {
   color: #c2410c;
   border: 1px solid #fed7aa;
 }
+
+/* Violet : création visuelle IA */
+.violet-tag {
+  background-color: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+}
+
+
+/* AI Visuals section */
+.visuals-section {
+  padding: 100px 0 120px;
+  background-color: #ffffff;
+}
+
+.visuals-title {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+.visuals-intro {
+  max-width: 560px;
+  margin: 0 auto 4rem;
+  text-align: center;
+  color: #4b5563;
+  font-size: 1.1rem;
+}
+
+
+
+/* ===== Étape 5 : finitions (garde ce bloc tout en bas du fichier) ===== */
+
+/* Polices */
+:root {
+  --font-body: "DM Sans Variable", system-ui, sans-serif;
+  --font-display:
+    "Bricolage Grotesque Variable", "DM Sans Variable", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Navigation : défilement doux, et sections visibles sous la barre fixe */
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Introduction */
+.hero-title {
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 992px) {
+  .hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.btn-primary {
+  background-color: #0f766e;
+  color: #ffffff;
+  border: 2px solid #0f766e;
+}
+
+.btn-primary:hover {
+  background-color: #115e59;
+  border-color: #115e59;
+}
+
+.btn-outline {
+  color: #0f766e;
+  border: 2px solid #0f766e;
+}
+
+.btn-outline:hover {
+  background-color: #e6fffa;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #6d28d9;
+  outline-offset: 3px;
+}
+
+/* Couleurs plus lisibles (contraste) */
+.logo {
+  font-size: 1.5rem;
+  color: #0d9488;
+}
+
+.view-project {
+  color: #0f766e;
+}
+
+/* Section projets React */
+.projects-section {
+  background-color: #f1faf8;
+}
+
+.projects-title {
+  margin-bottom: 1rem;
+}
+
+.projects-intro {
+  max-width: 560px;
+  margin: 0 auto 4rem;
+  text-align: center;
+  color: #4b5563;
+  font-size: 1.1rem;
+}
+
+.projects-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+}
+
+.project-image {
+  object-position: top;
+}
+
+@media (min-width: 769px) {
+  .project-image-wrapper {
+    height: 260px;
+  }
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Respect des personnes qui réduisent les animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Un bloc par série */
+.collection + .collection {
+  margin-top: 5rem;
+}
+
+.collection-header {
+  max-width: 640px;
+  margin-bottom: 1.75rem;
+}
+
+.collection-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.collection-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f766e;
+  margin-right: 0.25rem;
+}
+
+.collection-text {
+  color: #4b5563;
+}
+
+/* Grilles */
+.visuals-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.visuals-grid--squares,
+.visuals-grid--bento {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.visuals-grid--portraits {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.visual-item {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.visuals-grid--portraits .visual-item {
+  aspect-ratio: 3 / 4;
+}
+
+/* Vignettes qui occupent plusieurs cases (série "bento") */
+.visual-item--tall {
+  grid-row: span 2;
+  aspect-ratio: auto;
+  align-self: stretch;
+}
+
+.visual-item--feature {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  align-self: stretch;
+}
+
+.visual-button {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.visual-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.visual-image--top {
+  object-position: top;
+}
+
+.visual-button:hover .visual-image {
+  transform: scale(1.04);
+}
+
+.visual-button:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 3px solid #6d28d9;
+  outline-offset: -3px;
+}
+
+.visual-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 0.9rem 0.75rem;
+  background: linear-gradient(to top, rgba(4, 47, 46, 0.78), transparent);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Image agrandie */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(4, 47, 46, 0.92);
+  cursor: zoom-out;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0.75rem;
+  cursor: default;
+}
+
+/* Image haute (maquette) : on la fait défiler */
+.lightbox--tall {
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.lightbox--tall .lightbox-image {
+  width: min(100%, 756px);
+  max-height: none;
+  margin: 0 auto;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 2100;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .visuals-grid--squares {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .visuals-title {
+    font-size: 2.2rem;
+  }
+
+  /* Restaurant : maquette à gauche, deux plats empilés à droite */
+  .visuals-grid--bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+  }
+  .visual-item--feature {
+    grid-row: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Émotions : défilement horizontal, de la plus claire à la plus sombre */
+  .visuals-grid--portraits {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+  .visuals-grid--portraits .visual-item {
+    flex: 0 0 62%;
+    scroll-snap-align: start;
+  }
+}
+
 
 /* Responsive : sur mobile, tags plus petits et plus serrés */
 @media (max-width: 768px) {
@@ -722,4 +1093,81 @@ a {
 
 .contact-footer a:hover {
   text-decoration: underline;
+}
+/* ===== Étape 6 : formulaire de contact ===== */
+
+/* Champ piège à robots, invisible pour les humains */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-group input,
+.form-group textarea,
+.send-button {
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35);
+}
+
+/* Bouton : orange plus foncé pour que le texte blanc reste lisible */
+.send-button {
+  background-color: #c2410c;
+}
+
+.send-button:hover {
+  background-color: #9a3412;
+}
+
+.send-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.form-error {
+  margin-top: 0.4rem;
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.form-success {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background-color: #024e48;
+  border: 1px solid #138d7d;
+  border-radius: 1rem;
+}
+
+.form-success h3 {
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.contact-footer {
+  margin-top: 3rem;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.contact-links a {
+  color: #99f6e4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
